@@ -1,0 +1,82 @@
+/* Design tokens based on DESIGN.md with OS-adaptive light-dark() support */
+
+:root {
+  color-scheme: light dark;
+
+  /* Reflect <meta name="color-scheme"> override in CSS */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Brand & Accent (Rausch single voltage) */
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: light-dark(#ffd1da, #5c1f2d);
+  --color-primary-tint: light-dark(#fff0f3, #31171d);
+  --color-on-primary: #ffffff;
+
+  /* Semantic */
+  --color-error: light-dark(#c13515, #ff7056);
+  --color-error-hover: light-dark(#b32505, #ff8d78);
+  --color-error-surface: light-dark(#fef2f0, #2f1713);
+
+  /* Text */
+  --color-ink: light-dark(#222222, #f5f5f5);
+  --color-body: light-dark(#3f3f3f, #d4d4d4);
+  --color-muted: light-dark(#6a6a6a, #a3a3a3);
+  --color-muted-soft: light-dark(#929292, #737373);
+  --color-on-dark: light-dark(#ffffff, #141414);
+
+  /* Surfaces */
+  --color-canvas: light-dark(#ffffff, #141414);
+  --color-surface-soft: light-dark(#f7f7f7, #1c1c1c);
+  --color-surface-card: light-dark(#ffffff, #191919);
+  --color-surface-strong: light-dark(#f2f2f2, #262626);
+  --color-toast-bg: light-dark(#222222, #f5f5f5);
+  --color-toast-fg: light-dark(#ffffff, #141414);
+
+  /* Hairlines & Borders */
+  --color-hairline: light-dark(#dddddd, #333333);
+  --color-hairline-soft: light-dark(#ebebeb, #262626);
+  --color-border-strong: light-dark(#c1c1c1, #525252);
+  --color-scrim: rgba(0, 0, 0, 0.5);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+    'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Rounded */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Spacing (4px base unit) */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 64px;
+
+  /* Single Elevation Shadow Tier from DESIGN.md */
+  --shadow-ring: light-dark(rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.07));
+  --shadow-near: light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.35));
+  --shadow-far: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55));
+  --shadow-float: var(--shadow-ring) 0 0 0 1px, var(--shadow-near) 0 2px 6px 0,
+    var(--shadow-far) 0 4px 8px 0;
+
+  /* Layout dimensions */
+  --top-nav-height: 80px;
+  --sidebar-width: 312px;
+  --max-width: 1280px;
+}
